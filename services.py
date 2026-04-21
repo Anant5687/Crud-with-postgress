@@ -13,3 +13,6 @@ def create_book(db: Session, data:BookBase):
 
 def get_books(db:Session):
    return db.query(BookArc).all()
+
+def get_book_by_id(db: Session, id: int):
+    return db.query(BookArc).filter(BookArc.id == id).first()
